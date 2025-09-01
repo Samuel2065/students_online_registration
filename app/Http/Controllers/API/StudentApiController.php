@@ -13,7 +13,9 @@ class StudentApiController extends Controller
         $validatedData = $request->validate([
             'full_name' => 'required|string|max:255',
             'email' => 'required|email|unique:students,email',
+            'picture' => 'required|file|mimes:pdf,jpeg,png,jpg,gif|max:2048',
             'dob' => 'required|date',
+            'birth_certificate' => 'required|file|mimes:pdf,jpeg,png,jpg,gif|max:2048',
         ]);
 
         // Store data in session
